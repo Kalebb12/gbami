@@ -17,7 +17,8 @@ const FIELD_LABEL: Record<(typeof VISIBILITY_FIELDS)[number], string> = {
 };
 
 interface Status {
-  gemini: boolean;
+  llm: boolean;
+  llmLabel: string;
   twilio: boolean;
   allowlistSize: number;
   allowAny: boolean;
@@ -47,7 +48,7 @@ export default function Setup() {
 
       {status && (
         <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
-          <Pill ok={status.gemini} label={status.gemini ? "AI agent: Gemini live" : "AI agent: offline keyword mode"} />
+          <Pill ok={status.llm} label={status.llm ? `AI agent: ${status.llmLabel}` : "AI agent: offline keyword mode"} />
           <Pill ok={status.twilio} label={status.twilio ? "Calls: real (Twilio)" : "Calls: simulated"} />
           {status.twilio && <Pill ok={status.allowlistSize > 0 || status.allowAny} label={status.allowAny ? "Any number allowed" : `${status.allowlistSize} approved number(s)`} />}
         </div>

@@ -1,4 +1,4 @@
-import { geminiConfigured } from "@/lib/agent/gemini";
+import { llmConfigured, llmLabel } from "@/lib/agent/llm";
 import { twilioConfigured } from "@/lib/call/twilio";
 
 import { connection } from "next/server";
@@ -8,7 +8,8 @@ export async function GET() {
   await connection(); // read env at request time, not build time
   const allowlist = (process.env.DEMO_ALLOWED_NUMBERS || "").split(",").filter(Boolean).length;
   return Response.json({
-    gemini: geminiConfigured(),
+    llm: llmConfigured(),
+    llmLabel: llmLabel(),
     twilio: twilioConfigured(),
     allowlistSize: allowlist,
     allowAny: process.env.DEMO_ALLOW_ANY_NUMBER === "true",

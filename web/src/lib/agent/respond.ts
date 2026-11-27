@@ -12,7 +12,12 @@ import { ESCALATING_INTENTS, classifyKeyword } from "./keyword";
 export const MIN_CONFIDENCE = 0.55;
 export const MAX_INTENTS = 3;
 
-export type DecisionSource = "gemini" | "keyword" | "gemini+keyword";
+export type DecisionSource = "llm" | "keyword" | "llm+keyword";
+
+export interface Turn {
+  role: "bystander" | "gbami";
+  text: string;
+}
 
 export interface Decision {
   input: string;
@@ -74,7 +79,7 @@ export function finaliseDecision(
   let intents = raw.intents.filter(isIntent);
   const lang: Lang = raw.lang === "pcm" || raw.lang === "en" ? raw.lang : kw.lang;
   let confidence = typeof raw.confidence === "number" ? Math.max(0, Math.min(1, raw.confidence)) : 0;
-  let source: DecisionSource = "gemini";
+  let source: DecisionSource = "llm";
 
   if (intents.length === 0) {
     intents = ["unclear"];
@@ -85,7 +90,7 @@ export function finaliseDecision(
   const missed = kw.intents.filter((i) => ESCALATING_INTENTS.has(i) && !intents.includes(i));
   if (missed.length) {
     intents = [...missed, ...intents.filter((i) => i !== "unclear" && i !== "ack")];
-    source = "gemini+keyword";
+    source = "llm+keyword";
   }
 
   const landmark = typeof raw.landmark === "string" && raw.landmark.trim() ? raw.landmark.trim().slice(0, 120) : undefined;

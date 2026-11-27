@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { classifyWithGemini, geminiConfigured } from "@/lib/agent/gemini";
+import { classifyWithLLM, llmConfigured } from "@/lib/agent/llm";
 import { finaliseDecision } from "@/lib/agent/respond";
 
 const Body = z.object({
@@ -17,15 +17,15 @@ export async function POST(req: Request) {
   const { input, history, contactNames } = parsed.data;
 
   const started = Date.now();
-  if (!geminiConfigured()) {
+  if (!llmConfigured()) {
     return Response.json(finaliseDecision(input, null, { contactNames, modelError: "no_api_key" }));
   }
   try {
-    const raw = await classifyWithGemini(input, history);
+    const raw = await classifyWithLLM(input, history);
     return Response.json(finaliseDecision(input, raw, { contactNames, latencyMs: Date.now() - started }));
   } catch (e) {
     const modelError = e instanceof Error ? e.message : String(e);
-    console.error("[agent] gemini failed, using keyword fallback:", modelError);
+    console.error("[agent] LLM failed, using keyword fallback:", modelError);
     return Response.json(
       finaliseDecision(input, null, { contactNames, modelError, latencyMs: Date.now() - started }),
     );

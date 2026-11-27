@@ -1,11 +1,10 @@
 "use client";
 
-import type { Turn } from "./gemini";
-import { finaliseDecision, type Decision } from "./respond";
+import { finaliseDecision, type Decision, type Turn } from "./respond";
 
 const CLIENT_TIMEOUT_MS = 8000;
 
-/** Ask the server (Gemini). On any failure, decide locally with keywords. Never throws. */
+/** Ask the server (LLM via Groq). On any failure, decide locally with keywords. Never throws. */
 export async function decide(input: string, history: Turn[], contactNames: string[]): Promise<Decision> {
   if (typeof navigator !== "undefined" && !navigator.onLine) {
     return finaliseDecision(input, null, { contactNames, modelError: "offline" });

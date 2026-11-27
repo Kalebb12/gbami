@@ -1,5 +1,5 @@
 /**
- * Everything the agent can recognise. The classifier (Gemini or the offline
+ * Everything the agent can recognise. The classifier (LLM via Groq, or the offline
  * keyword matcher) may only output these ids. Each id maps to fixed,
  * human-written content, so the AI never writes medical instructions.
  */

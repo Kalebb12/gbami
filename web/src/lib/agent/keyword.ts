@@ -1,8 +1,8 @@
 /**
  * Offline keyword classifier. Used when:
- *   1. there's no network / Gemini fails or is slow (full fallback), and
+ *   1. there's no network / the LLM fails or is slow (full fallback), and
  *   2. always, as an escalation safety net: if it spots an emergency
- *      keyword, we escalate even if Gemini didn't (safety rule 2).
+ *      keyword, we escalate even if the LLM didn't (safety rule 2).
  * Runs in the browser and on the server. No dependencies.
  */
 
