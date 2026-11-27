@@ -163,7 +163,7 @@ function LockScreen({ now, lang, onHelp, pin, setPin }: { now: number; lang: Lan
     setDigits(next);
     if (next.length < 4) return;
     // Demo owner PIN. Unlocking leaves the bystander flow entirely.
-    if (next === "2468") return router.push("/");
+    if (next === "2468") return router.push("/setup");
     setDenied(true);
     setTimeout(() => {
       setDigits("");

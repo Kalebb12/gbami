@@ -78,13 +78,13 @@ export default function Setup() {
             <label key={f} className="flex items-start gap-3 rounded-xl border-2 border-[var(--line)] bg-white p-3">
               <input
                 type="checkbox"
-                className="mt-1 h-5 w-5 accent-[var(--brand)]"
+                className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand)]"
                 checked={field.visibleWhenLocked}
                 onChange={(e) => update({ ...s, visibility: { ...s.visibility, [f]: e.target.checked } })}
               />
               <span>
                 <span className="block font-bold">{FIELD_LABEL[f]}</span>
-                <span className="block text-sm text-[var(--muted)]">{Array.isArray(field.value) ? field.value.join(", ") : String(field.value)}</span>
+                <span className="block text-sm text-[var(--muted)]">{display(field.value)}</span>
               </span>
             </label>
           );
@@ -122,7 +122,7 @@ export default function Setup() {
             <label className="mt-3 flex items-start gap-3">
               <input
                 type="checkbox"
-                className="mt-1 h-5 w-5 accent-[var(--brand)]"
+                className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand)]"
                 disabled={!valid}
                 checked={Boolean(s.contactConsent[c.id]) && valid}
                 onChange={(e) => update({ ...s, contactConsent: { ...s.contactConsent, [c.id]: e.target.checked } })}
@@ -137,6 +137,11 @@ export default function Setup() {
       })}
     </section>
   );
+}
+
+const NAMES: Record<string, string> = { pcm: "Pidgin", en: "English", epilepsy: "Epilepsy (seizures)" };
+function display(v: unknown): string {
+  return Array.isArray(v) ? v.map((x) => NAMES[x] ?? x).join(", ") : String(v);
 }
 
 function Pill({ ok, label }: { ok: boolean; label: string }) {

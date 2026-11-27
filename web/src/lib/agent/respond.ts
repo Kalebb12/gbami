@@ -77,7 +77,9 @@ export function finaliseDecision(
   }
 
   let intents = raw.intents.filter(isIntent);
-  const lang: Lang = raw.lang === "pcm" || raw.lang === "en" ? raw.lang : kw.lang;
+  // Clear Pidgin markers ("dey", "wetin", "im"…) win over the model, which is
+  // occasionally inconsistent on language; otherwise trust the model.
+  const lang: Lang = kw.lang === "pcm" ? "pcm" : raw.lang === "pcm" || raw.lang === "en" ? raw.lang : kw.lang;
   let confidence = typeof raw.confidence === "number" ? Math.max(0, Math.min(1, raw.confidence)) : 0;
   let source: DecisionSource = "llm";
 

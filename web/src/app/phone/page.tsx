@@ -15,9 +15,9 @@ export default function PhonePage() {
         <p className="text-lg font-bold text-white">Simulated locked phone</p>
         <p className="mt-2">You are the bystander. Tap the red Help button.</p>
         <p className="mt-2">For the full experience, open this page on a phone.</p>
-        <p className="mt-4 text-white/60">The owner PIN is <b>2468</b>. Without it, nothing else on the phone can be reached.</p>
+        <p className="mt-4 text-white/60">Owner? Unlock with PIN <b>2468</b> to set up the profile and AdaThe owner PIN is <b>2468</b>. Without it, nothing else on the phone can be reached.apos;s number. Without it, nothing else on the phone can be reached.</p>
         <div className="mt-6 flex flex-col gap-2 underline">
-          <Link href="/">Demo setup</Link>
+          <Link href="/">About Gbàmí</Link>
           <Link href="/timeline">Incident timeline (family view)</Link>
           <Link href="/content">First-aid content (review)</Link>
         </div>

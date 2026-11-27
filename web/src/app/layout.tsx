@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible } from "next/font/google";
+import { Archivo, Atkinson_Hyperlegible } from "next/font/google";
 import RegisterSW from "@/components/RegisterSW";
 import "./globals.css";
 
@@ -8,6 +8,13 @@ const atkinson = Atkinson_Hyperlegible({
   variable: "--font-atkinson",
   subsets: ["latin"],
   weight: ["400", "700"],
+});
+
+// Archivo, condensed + heavy: display type in the spirit of painted danfo lettering.
+const archivo = Archivo({
+  variable: "--font-display",
+  subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -26,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${atkinson.variable} h-full antialiased`}>
+    <html lang="en" className={`${atkinson.variable} ${archivo.variable} h-full antialiased`}>
       <body className="h-full">
         {children}
         <RegisterSW />
