@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/*
+ * The help screens use one fixed high-contrast light palette regardless of
+ * system theme: a stressed stranger in daylight needs maximum legibility.
+ */
+:root {
+  --paper: #fbfaf7;
+  --card: #ffffff;
+  --ink: #111111;
+  --muted: #4a4a4a;
+  --line: #d9d6cf;
+  --chip: #ecebe6;
+  --alarm: #c8102e;
+  --ok: #0a6e31;
+  --brand: #0b4f8a;
+  --warn-bg: #ffe7a3;
+}
+
+@theme inline {
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  background: #1b1d22;
+  color: var(--ink);
+  font-family: var(--font-atkinson), system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.lock-bg {
+  background:
+    radial-gradient(120% 70% at 20% 0%, #2c5a7a 0%, transparent 60%),
+    radial-gradient(100% 60% at 100% 100%, #5a2a3a 0%, transparent 60%),
+    #0e1116;
+}
+
+@keyframes help-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(200 16 46 / 0.55); }
+  50% { box-shadow: 0 0 0 14px rgb(200 16 46 / 0); }
+}
+.help-pulse { animation: help-pulse 2.2s ease-in-out infinite; }
+
+@keyframes listening {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.listening { animation: listening 0.9s ease-in-out infinite; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .help-pulse, .listening { animation: none; }
+}
